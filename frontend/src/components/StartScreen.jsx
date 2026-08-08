@@ -152,7 +152,7 @@ export default function StartScreen({ onStart }) {
         <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-neon-cyan">
           <Swords className="h-4 w-4" /> Play as
         </div>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {COLORS.map((c) => {
             const selected = color === c.id;
             return (
@@ -162,7 +162,7 @@ export default function StartScreen({ onStart }) {
                 onClick={() => setColor(c.id)}
                 whileHover={{ y: -3, scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
-                className={`group relative flex items-center gap-4 overflow-hidden rounded-xl border p-3 text-left transition-colors ${
+                className={`group relative flex flex-col items-center gap-2 overflow-hidden rounded-xl border p-3 text-center transition-colors sm:flex-row sm:gap-4 sm:text-left ${
                   selected
                     ? "border-neon-cyan bg-neon-cyan/[0.06]"
                     : "border-white/10 bg-white/[0.03] hover:border-neon-cyan/50"
@@ -176,13 +176,13 @@ export default function StartScreen({ onStart }) {
                 <img
                   src={c.img}
                   alt={`${c.label} sphere`}
-                  className="h-16 w-16 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)] transition-transform duration-200 group-hover:scale-105"
+                  className="h-14 w-14 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.6)] transition-transform duration-200 group-hover:scale-105 sm:h-16 sm:w-16"
                 />
-                <span className="flex flex-col">
-                  <span className="text-base font-bold uppercase tracking-wider text-white">
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-sm font-bold uppercase tracking-wider text-white sm:text-base">
                     {c.label}
                   </span>
-                  <span className="text-[11px] uppercase tracking-wide text-slate-400">
+                  <span className="text-[11px] uppercase leading-snug tracking-wide text-slate-400">
                     {c.hint}
                   </span>
                 </span>
